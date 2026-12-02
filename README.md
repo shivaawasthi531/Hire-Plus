@@ -461,6 +461,8 @@ The Node.js test runner covers JSearch request construction, response normalizat
 
 | Document | Purpose |
 | --- | --- |
+| [Production deployment](docs/DEPLOYMENT.md) | Production configuration, cookie/CORS setup, persistent resumes, and release checks. |
+| [JSearch integration](docs/JSEARCH_INTEGRATION.md) | RapidAPI setup, recommendation behavior, caching, and troubleshooting. |
 | [Contributing](CONTRIBUTING.md) | Local checks and pull request expectations. |
 | [Security policy](SECURITY.md) | Private vulnerability reporting and credential handling. |
 | [Support guide](SUPPORT.md) | What to include when asking for help or reporting a bug. |

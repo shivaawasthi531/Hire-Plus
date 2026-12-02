@@ -42,6 +42,7 @@ The backend is an Express/Mongoose API organized around MVC-style routes, contro
 - [Tests](#tests)
 - [Troubleshooting](#troubleshooting)
 - [Code of conduct](CODE_OF_CONDUCT.md)
+- [Project documentation](#project-documentation)
 
 ## Highlights
 
@@ -455,3 +456,13 @@ The Node.js test runner covers JSearch request construction, response normalizat
 | JSearch returns HTTP 404 | Compare `RAPIDAPI_HOST` and `RAPIDAPI_SEARCH_PATH` with the exact request URL in RapidAPI's code snippet; confirm the app is subscribed to that JSearch API product, then restart the backend. |
 | JSearch returns 401/403 | Check the backend-only key and RapidAPI subscription/plan. Do not paste the key into source code or client variables. |
 | Resume upload is rejected | Use a real PDF with `.pdf` extension and MIME type; file size must be at most 5 MB. |
+
+## Project documentation
+
+| Document | Purpose |
+| --- | --- |
+| [Contributing](CONTRIBUTING.md) | Local checks and pull request expectations. |
+| [Security policy](SECURITY.md) | Private vulnerability reporting and credential handling. |
+| [Support guide](SUPPORT.md) | What to include when asking for help or reporting a bug. |
+| [Changelog](CHANGELOG.md) | Project features and future release notes. |
+| [Code of Conduct](CODE_OF_CONDUCT.md) | Expectations for respectful project participation. |

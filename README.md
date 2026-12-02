@@ -31,6 +31,7 @@ The backend is an Express/Mongoose API organized around MVC-style routes, contro
 ## Contents
 
 - [Highlights](#highlights)
+- [Real-world problem and impact](#real-world-problem-and-impact)
 - [Architecture](#architecture)
 - [Getting started](#getting-started)
 - [Backend configuration](#backend-configuration)
@@ -40,6 +41,7 @@ The backend is an Express/Mongoose API organized around MVC-style routes, contro
 - [Security and operational notes](#security-and-operational-notes)
 - [Tests](#tests)
 - [Troubleshooting](#troubleshooting)
+- [Code of conduct](CODE_OF_CONDUCT.md)
 
 ## Highlights
 
@@ -52,6 +54,20 @@ The backend is an Express/Mongoose API organized around MVC-style routes, contro
 | Administration | Recruiter approval, user blocking, user directory, placement metrics |
 | External discovery | Server-side JSearch proxy, normalized results, in-memory caching, direct job-board fallback |
 | File uploads | PDF resumes only, 5 MB limit, generated storage names, PDF signature validation |
+
+## Real-world problem and impact
+
+Campus recruiting can be difficult to coordinate when opportunities, eligibility rules, applications, and hiring updates are scattered across spreadsheets, email, and separate job boards. Students may not know which openings match their profile or what stage an application has reached; recruiters and placement teams may have to reconcile the same information in several places.
+
+Hire Plus is designed to bring those campus workflows into one place:
+
+- **A clearer opportunity path:** campus jobs, eligibility criteria, deadlines, and approval state are represented consistently.
+- **More visible application progress:** students can review their own applications and statuses, while recruiters manage applicants for their own jobs.
+- **A deliberate publishing workflow:** recruiter accounts and campus job posts can be reviewed by the placement administrator before they become available to students.
+- **A better operational overview:** administrators can review placement counts and branch/company summaries instead of relying only on manually assembled snapshots.
+- **Broader discovery:** optional JSearch recommendations can surface external listings alongside campus opportunities; students apply on the original job board.
+
+The project provides workflow support, not a guarantee of placement or a replacement for institutional recruiting policies. Eligibility rules such as CGPA, branch, and backlogs should be set by the institution, clearly communicated, and reviewed for fairness. External listings may change or become unavailable and should be checked on the publisher's site. Placement statistics are only as accurate as the data entered into the portal.
 
 ## Architecture
 

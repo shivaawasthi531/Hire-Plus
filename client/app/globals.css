@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f7fb; color: #172b4d; font-family: Arial, Helvetica, sans-serif; }
+a { text-decoration: none; }
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .card { @apply rounded-2xl border border-slate-100 bg-white shadow-card; }
+  .btn-primary { @apply inline-flex items-center justify-center rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-secondary { @apply inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-ink transition hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-60; }
+  .field { @apply mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-4 focus:ring-indigo-100; }
+  .label { @apply block text-sm font-semibold text-slate-700; }
+  .tag { @apply rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold capitalize text-slate-600; }
+  .page-title { @apply text-3xl font-extrabold tracking-tight text-ink sm:text-4xl; }
+}

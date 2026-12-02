@@ -218,7 +218,7 @@ cd server
 npm run seed:admin
 ```
 
-The seed script creates one approved `admin` account. It intentionally stops if an account with that email already exists.
+The seed script creates one approved `admin` account. It intentionally stops if an account with that email already exists..
 
 ## API conventions
 

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title description">
+  <title id="title">Hire Plus placement portal</title>
+  <desc id="description">An original isometric illustration of a placement portal dashboard, student, recruiter, and database layers.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10142a"/>
+      <stop offset="0.55" stop-color="#242b52"/>
+      <stop offset="1" stop-color="#342565"/>
+    </linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#4354d9"/>
+      <stop offset="1" stop-color="#2639a5"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#202b7a"/>
+      <stop offset="1" stop-color="#151b4e"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a8b7ff"/>
+      <stop offset="0.55" stop-color="#707df5"/>
+      <stop offset="1" stop-color="#4956cf"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#82f3d0"/>
+      <stop offset="1" stop-color="#38c9bc"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="13"/>
+      <feOffset dy="16"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.35"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="440" rx="28" fill="url(#background)"/>
+  <circle cx="1000" cy="84" r="160" fill="#7265ff" opacity="0.12"/>
+  <circle cx="1100" cy="330" r="190" fill="#3fd7c2" opacity="0.08"/>
+  <path d="M0 350 365 250l320 110L325 460H0Z" fill="#171c3b" opacity="0.65"/>
+  <path d="m675 360 330-110 195 68v122H680Z" fill="#171c3b" opacity="0.42"/>
+
+  <g font-family="Inter,Segoe UI,Arial,sans-serif">
+    <rect x="76" y="76" width="54" height="54" rx="17" fill="#6c78ff"/>
+    <text x="103" y="113" text-anchor="middle" fill="#fff" font-size="29" font-weight="800">H</text>
+    <text x="150" y="103" fill="#ffffff" font-size="16" font-weight="800" letter-spacing="3">HIRE PLUS</text>
+    <text x="76" y="190" fill="#ffffff" font-size="43" font-weight="800">A smarter path</text>
+    <text x="76" y="242" fill="#ffffff" font-size="43" font-weight="800">from campus to career.</text>
+    <text x="78" y="285" fill="#bdc7ef" font-size="17">One secure platform for students, recruiters,</text>
+    <text x="78" y="312" fill="#bdc7ef" font-size="17">and placement teams.</text>
+    <rect x="78" y="348" width="132" height="34" rx="17" fill="#293264" stroke="#6472d8"/>
+    <text x="144" y="370" text-anchor="middle" fill="#dfe4ff" font-size="12" font-weight="700">STUDENT</text>
+    <rect x="222" y="348" width="132" height="34" rx="17" fill="#293264" stroke="#6472d8"/>
+    <text x="288" y="370" text-anchor="middle" fill="#dfe4ff" font-size="12" font-weight="700">RECRUITER</text>
+    <rect x="366" y="348" width="132" height="34" rx="17" fill="#293264" stroke="#6472d8"/>
+    <text x="432" y="370" text-anchor="middle" fill="#dfe4ff" font-size="12" font-weight="700">ADMIN</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <path d="m672 306 180-63 250 87-182 67Z" fill="#1b245f"/>
+    <path d="m672 306 248 91v28l-248-91Z" fill="url(#front)"/>
+    <path d="m920 397 182-67v28l-182 67Z" fill="url(#side)"/>
+    <path d="m672 288 180-63 250 87-182 67Z" fill="url(#top)" stroke="#b8c2ff" stroke-opacity="0.6"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <path d="m699 242 165-58 222 77-167 61Z" fill="#182255"/>
+    <path d="m699 242 220 80v23l-220-80Z" fill="#3849c3"/>
+    <path d="m919 322 167-61v23l-167 61Z" fill="#1c276b"/>
+    <path d="m699 226 165-58 222 77-167 61Z" fill="#eef1ff"/>
+    <path d="m721 228 143-50 183 64-145 52Z" fill="#ffffff"/>
+    <rect x="748" y="205" width="82" height="8" rx="4" transform="rotate(-19 748 205)" fill="#7887f7"/>
+    <rect x="750" y="221" width="60" height="6" rx="3" transform="rotate(-19 750 221)" fill="#ccd2ff"/>
+    <path d="m846 203 48-17 46 16-48 17Z" fill="#e1fff6"/>
+    <path d="m846 203 46 16v22l-46-16Z" fill="#62d9c4"/>
+    <path d="m892 219 48-17v22l-48 17Z" fill="#2caa9f"/>
+    <circle cx="982" cy="241" r="8" fill="#7b88f7"/>
+    <circle cx="1007" cy="250" r="8" fill="#62d9c4"/>
+    <circle cx="1032" cy="259" r="8" fill="#f3b86a"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <path d="m747 160 112-39 177 61-114 40Z" fill="#171f55"/>
+    <path d="m747 160 175 64v20l-175-64Z" fill="#3445ba"/>
+    <path d="m922 224 114-42v20l-114 42Z" fill="#1c286b"/>
+    <path d="m747 147 112-39 177 61-114 41Z" fill="#ffffff"/>
+    <circle cx="782" cy="151" r="16" fill="url(#mint)"/>
+    <path d="M777 151h10m-5-5v10" stroke="#104c54" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="m813 142 47-16 51 18-47 16Z" fill="#6676ef"/>
+    <path d="m864 160 47-16v24l-47 17Z" fill="#3548bc"/>
+    <path d="m813 142 51 18v25l-51-18Z" fill="#5061dc"/>
+    <path d="m823 149 29-10 21 7-29 10Z" fill="#dce1ff" opacity="0.95"/>
+    <path d="m823 158 29-10 21 7-29 10Z" fill="#dce1ff" opacity="0.6"/>
+    <rect x="950" y="150" width="34" height="7" rx="3.5" transform="rotate(19 950 150)" fill="#73ddc6"/>
+  </g>
+
+  <g font-family="Inter,Segoe UI,Arial,sans-serif" fill="#e7ebff" font-size="11" font-weight="700" letter-spacing="1.2">
+    <text x="1074" y="161">OPPORTUNITIES</text>
+    <text x="1092" y="282">APPLICATIONS</text>
+    <text x="1106" y="367">PLACEMENTS</text>
+  </g>
+</svg>

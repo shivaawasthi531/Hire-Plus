@@ -38,29 +38,45 @@ test('normalizes JSearch listings and rejects unsafe application links', () => {
 });
 
 test('calls the JSearch endpoint with profile search terms and server-side credentials', async () => {
+  const originalSearchPath = process.env.RAPIDAPI_SEARCH_PATH;
+  const originalApiKey = process.env.RAPIDAPI_KEY;
+  process.env.RAPIDAPI_SEARCH_PATH = '/search';
   process.env.RAPIDAPI_KEY = 'unit-test-key-not-a-real-credential';
   let requestUrl;
   let requestOptions;
 
-  const jobs = await fetchJSearch(
-    { query: 'Software Engineer Computer Science jobs', location: 'Pune, India' },
-    async (url, options) => {
-      requestUrl = new URL(url);
-      requestOptions = options;
-      return { ok: true, status: 200, json: async () => ({ data: [sampleJob] }) };
-    }
-  );
+  try {
+    const jobs = await fetchJSearch(
+      { query: 'Software Engineer Computer Science jobs', location: 'Pune, India' },
+      async (url, options) => {
+        requestUrl = new URL(url);
+        requestOptions = options;
+        return { ok: true, status: 200, json: async () => ({ data: [sampleJob] }) };
+      }
+    );
 
-  assert.equal(requestUrl.hostname, 'jsearch.p.rapidapi.com');
-  assert.equal(requestUrl.pathname, '/search');
-  assert.equal(requestUrl.searchParams.get('query'), 'Software Engineer Computer Science jobs');
-  assert.equal(requestUrl.searchParams.get('location'), 'Pune, India');
-  assert.equal(requestUrl.searchParams.get('num_pages'), '1');
-  assert.equal(requestOptions.method, 'GET');
-  assert.equal(requestOptions.headers.Accept, 'application/json');
-  assert.equal(requestOptions.headers['X-RapidAPI-Key'], 'unit-test-key-not-a-real-credential');
-  assert.equal(requestOptions.headers['X-RapidAPI-Host'], 'jsearch.p.rapidapi.com');
-  assert.equal(jobs.length, 1);
+    assert.equal(requestUrl.hostname, 'jsearch.p.rapidapi.com');
+    assert.equal(requestUrl.pathname, '/search');
+    assert.equal(requestUrl.searchParams.get('query'), 'Software Engineer Computer Science jobs');
+    assert.equal(requestUrl.searchParams.get('location'), 'Pune, India');
+    assert.equal(requestUrl.searchParams.get('num_pages'), '1');
+    assert.equal(requestOptions.method, 'GET');
+    assert.equal(requestOptions.headers.Accept, 'application/json');
+    assert.equal(requestOptions.headers['X-RapidAPI-Key'], 'unit-test-key-not-a-real-credential');
+    assert.equal(requestOptions.headers['X-RapidAPI-Host'], 'jsearch.p.rapidapi.com');
+    assert.equal(jobs.length, 1);
+  } finally {
+    if (originalSearchPath === undefined) {
+      delete process.env.RAPIDAPI_SEARCH_PATH;
+    } else {
+      process.env.RAPIDAPI_SEARCH_PATH = originalSearchPath;
+    }
+    if (originalApiKey === undefined) {
+      delete process.env.RAPIDAPI_KEY;
+    } else {
+      process.env.RAPIDAPI_KEY = originalApiKey;
+    }
+  }
 });
 
 test('reports configuration and provider rate-limit failures without fallback data', async () => {
@@ -76,14 +92,22 @@ test('reports configuration and provider rate-limit failures without fallback da
 
     process.env.RAPIDAPI_KEY = 'unit-test-key-not-a-real-credential';
     await assert.rejects(
-      () => fetchJSearch({ query: 'Engineer' }, async () => ({ ok: false, status: 429 })),
+      () => fetchJSearch({ query: 'Engineer' }, async () => ({
+        ok: false,
+        status: 429,
+        text: async () => ''
+      })),
       { statusCode: 429 }
     );
     await assert.rejects(
-      () => fetchJSearch({ query: 'Engineer' }, async () => ({ ok: false, status: 404 })),
+      () => fetchJSearch({ query: 'Engineer' }, async () => ({
+        ok: false,
+        status: 404,
+        text: async () => ''
+      })),
       (error) => error.statusCode === 502
-        && error.publicMessage.includes('RapidAPI subscription is for JSearch')
-        && error.publicMessage.includes('jsearch.p.rapidapi.com')
+        && error.publicMessage.includes('RAPIDAPI_HOST')
+        && error.publicMessage.includes('RAPIDAPI_SEARCH_PATH')
     );
   } finally {
     if (originalKey === undefined) {
@@ -96,7 +120,9 @@ test('reports configuration and provider rate-limit failures without fallback da
 
 test('coalesces concurrent identical searches', async () => {
   const originalFetch = global.fetch;
+  const originalApiKey = process.env.RAPIDAPI_KEY;
   let calls = 0;
+  process.env.RAPIDAPI_KEY = 'unit-test-key-not-a-real-credential';
   global.fetch = async () => {
     calls += 1;
     return { ok: true, status: 200, json: async () => ({ data: [sampleJob] }) };
@@ -114,5 +140,10 @@ test('coalesces concurrent identical searches', async () => {
     assert.equal(calls, 1);
   } finally {
     global.fetch = originalFetch;
+    if (originalApiKey === undefined) {
+      delete process.env.RAPIDAPI_KEY;
+    } else {
+      process.env.RAPIDAPI_KEY = originalApiKey;
+    }
   }
 });
